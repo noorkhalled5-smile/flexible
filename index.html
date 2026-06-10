@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البروتوكول المرن - ألعاب تفاعلية للأطفال</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Cairo & Tajawal (Excellent for Arabic and child-friendly) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate.css for cute animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <style>
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #f0f7ff 0%, #e0f2fe 100%);
+        }
+        .kids-shadow {
+            box-shadow: 0 10px 0px -2px rgba(0, 0, 0, 0.05), 0 15px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .comic-border {
+            border: 4px solid #1e293b;
+        }
+        .bounce-hover:hover {
+            transform: scale(1.05) translateY(-5px);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-12">
+
+    <!-- Header Section -->
+    <header class="bg-white border-b-4 border-slate-800 py-4 px-6 sticky top-0 z-50 shadow-md">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-yellow-400 p-2.5 rounded-2xl border-2 border-slate-800 animate__animated animate__bounce">
+                    <span class="text-3xl">🧩</span>
+                </div>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-extrabold text-slate-800 tracking-tight">البروتوكول المرن في حركة!</h1>
+                    <p class="text-sm text-slate-500 font-bold">نطور المرونة الفكرية والتنظيم الانفعالي من خلال اللعب</p>
+                </div>
+            </div>
+            
+            <!-- Navigation Tabs -->
+            <nav class="flex flex-wrap gap-2 justify-center">
+                <button onclick="switchTab('tab-intro')" id="btn-tab-intro" class="tab-btn px-4 py-2 rounded-xl border-2 border-slate-800 bg-slate-800 text-white font-bold transition-all text-sm md:text-base">
+                    🏠 الرئيسية والشرح
+                </button>
+                <button onclick="switchTab('tab-thermometer')" id="btn-tab-thermometer" class="tab-btn px-4 py-2 rounded-xl border-2 border-slate-800 bg-white text-slate-800 font-bold hover:bg-red-50 transition-all text-sm md:text-base">
+                    🌡️ مقياس التنظيم
+                </button>
+                <button onclick="switchTab('tab-glasses')" id="btn-tab-glasses" class="tab-btn px-4 py-2 rounded-xl border-2 border-slate-800 bg-white text-slate-800 font-bold hover:bg-emerald-50 transition-all text-sm md:text-base">
+                    👓 نظارات السحر
+                </button>
+                <button onclick="switchTab('tab-obstacles')" id="btn-tab-obstacles" class="tab-btn px-4 py-2 rounded-xl border-2 border-slate-800 bg-white text-slate-800 font-bold hover:bg-amber-50 transition-all text-sm md:text-base">
+                    🚧 مسار المرونة
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-5xl mx-auto px-4 mt-8">
+        
+        <!-- ==================== TAB 1: INTRO ==================== -->
+        <section id="tab-intro" class="tab-content animate__animated animate__fadeIn">
+            <!-- Hero Card -->
+            <div class="bg-white rounded-3xl comic-border kids-shadow p-6 md:p-8 mb-8 text-center relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-24 h-24 bg-yellow-200 rounded-full filter blur-xl opacity-50 -mr-10 -mt-10"></div>
+                <div class="absolute bottom-0 left-0 w-32 h-32 bg-blue-200 rounded-full filter blur-xl opacity-50 -ml-16 -mb-16"></div>
+                
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-800 mb-4">أهلاً بكم في مساحة الألعاب المرنة! ✨</h2>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto mb-6 leading-relaxed">
+                    هنا يمكنكم اللعب مع الأطفال، تمييز المشاعر، التعامل مع العقبات غير المتوقعة وتدريب طرق تفكير مختلفة تساعدهم على الشعور بالهدوء، المرونة والثقة بالنفس.
+                </p>
+                <div class="inline-flex items-center gap-2 bg-yellow-100 border-2 border-yellow-400 text-yellow-800 font-bold px-4 py-2 rounded-full text-sm">
+                    <span>💡 نصيحة للمرافق/المعالج:</span>
+                    <span>دعوا الطفل يقود الخيارات، شجعوا التفكير غير التقليدي وامتدحوا المجهود والمرونة!</span>
+                </div>
+            </div>
+
+            <!-- Games Grid Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-rose-100 rounded-3xl comic-border kids-shadow p-6 flex flex-col justify-between bounce-hover cursor-pointer" onclick="switchTab('tab-thermometer')">
+                    <div>
+                        <div class="text-4xl mb-4">🌡️</div>
+                        <h3 class="text-xl font-black text-slate-800 mb-2">مقياس التنظيم والطاقة</h3>
+                        <p class="text-slate-600 text-sm mb-4">كيف يشعر جسدي وقلبي الآن؟ سنقيس مستوى طاقتنا ونختار مهمة لطيفة تساعدنا على الشعور بالاعتدال والراحة التامة.</p>
+                    </div>
+                    <button class="w-full bg-rose-500 hover:bg-rose-600 text-white font-black py-2.5 px-4 rounded-2xl border-2 border-slate-800 text-center transition-colors">
+                        هيا نلعب!
+                    </button>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-emerald-100 rounded-3xl comic-border kids-shadow p-6 flex flex-col justify-between bounce-hover cursor-pointer" onclick="switchTab('tab-glasses')">
+                    <div>
+                        <div class="text-4xl mb-4">👓</div>
+                        <h3 class="text-xl font-black text-slate-800 mb-2">لعبة "نظارات السحر"</h3>
+                        <p class="text-slate-600 text-sm mb-4">لكل موقف في الحياة وجهات نظر عديدة! سنرتدي نظارات بألوان مختلفة لنكتشف أفكاراً جديدة، مرنة ومشجعة.</p>
+                    </div>
+                    <button class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-black py-2.5 px-4 rounded-2xl border-2 border-slate-800 text-center transition-colors">
+                        هيا نرتدي النظارات!
+                    </button>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-amber-100 rounded-3xl comic-border kids-shadow p-6 flex flex-col justify-between bounce-hover cursor-pointer" onclick="switchTab('tab-obstacles')">
+                    <div>
+                        <div class="text-4xl mb-4">🚧</div>
+                        <h3 class="text-xl font-black text-slate-800 mb-2">مسار المرونة والعقبات</h3>
+                        <p class="text-slate-600 text-sm mb-4">نخطط لمسار ممتع للرحلة أو للحديقة، ولكن فجأة - "بوم!" تظهر عقبة غير متوقعة. ماذا سنفعل؟ سنتحلى بالمرونة، نغير الخطة وننجح!</p>
+                    </div>
+                    <button class="w-full bg-amber-500 hover:bg-amber-600 text-white font-black py-2.5 px-4 rounded-2xl border-2 border-slate-800 text-center transition-colors">
+                        هيا نبدأ البناء!
+                    </button>
+                </div>
+            </div>
+
+            <!-- Protocol Concept Card -->
+            <div class="bg-blue-50 rounded-3xl comic-border p-6 mt-8">
+                <h4 class="text-lg font-black text-slate-800 mb-2">📌 ما هو "البروتوكول المرن" في العمل مع الأطفال؟</h4>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    تؤكد هذه الطريقة أنه لا يوجد حل واحد صحيح دائماً. الهدف هو تطوير **المرونة النفسية** والذهنية لدى الطفل. بدلاً من الشعور بالتوتر والضغط بسبب التغييرات والمفاجآت، نعلّم الطفل أن التغيير جزء طبيعي من الحياة واللعب، وأننا نملك دائماً القدرة على اختيار طريقة استجابتنا، وتهدئة أجسادنا وتغيير طريقة تفكيرنا لتخطي الصعاب.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- ==================== TAB 2: THERMOMETER ==================== -->
+        <section id="tab-thermometer" class="tab-content hidden animate__animated animate__fadeIn">
+            <div class="bg-white rounded-3xl comic-border kids-shadow p-6 md:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="text-4xl">🌡️</span>
+                    <div>
+                        <h2 class="text-2xl font-black text-slate-800">مقياس التنظيم والطاقة</h2>
+                        <p class="text-sm text-slate-500">كيف يشعر جسدي وقلبي في هذه اللحظة؟</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <!-- Left: Interactive Thermometer -->
+                    <div class="md:col-span-4 bg-slate-50 p-6 rounded-2xl border-2 border-dashed border-slate-300 flex flex-col items-center">
+                        <span class="text-xs font-bold text-slate-500 mb-4">اضغطوا على مستوى للقياس:</span>
+                        
+                        <!-- Thermometer Column Visual -->
+                        <div class="relative w-20 h-80 bg-slate-200 rounded-full border-4 border-slate-800 flex flex-col justify-between items-center p-2">
+                            <!-- Level 5 (Red) -->
+                            <button onclick="selectEnergyLevel(5)" id="therm-btn-5" class="w-12 h-10 rounded-full bg-red-500 hover:scale-110 border-2 border-transparent transition-all flex items-center justify-center text-white font-bold" title="مستوى الطاقة 5 - غاضب، هائج، متوتر جداً">5</button>
+                            <!-- Level 4 (Orange) -->
+                            <button onclick="selectEnergyLevel(4)" id="therm-btn-4" class="w-12 h-10 rounded-full bg-orange-400 hover:scale-110 border-2 border-transparent transition-all flex items-center justify-center text-white font-bold" title="مستوى الطاقة 4 - متململ، متحمس بقوة">4</button>
+                            <!-- Level 3 (Green/Yellow) -->
+                            <button onclick="selectEnergyLevel(3)" id="therm-btn-3" class="w-12 h-10 rounded-full bg-yellow-400 hover:scale-110 border-2 border-transparent transition-all flex items-center justify-center text-slate-800 font-bold animate-pulse" title="مستوى الطاقة 3 - نشيط، هادئ، مستعد">3</button>
+                            <!-- Level 2 (Light Blue) -->
+                            <button onclick="selectEnergyLevel(2)" id="therm-btn-2" class="w-12 h-10 rounded-full bg-sky-400 hover:scale-110 border-2 border-transparent transition-all flex items-center justify-center text-white font-bold" title="مستوى الطاقة 2 - هادئ، متعب قليلاً">2</button>
+                            <!-- Level 1 (Dark Blue) -->
+                            <button onclick="selectEnergyLevel(1)" id="therm-btn-1" class="w-12 h-10 rounded-full bg-blue-600 hover:scale-110 border-2 border-transparent transition-all flex items-center justify-center text-white font-bold" title="مستوى الطاقة 1 - متعب جداً، طاقة مفرغة">1</button>
+                            
+                            <!-- Bulb bottom -->
+                            <div class="absolute -bottom-6 w-24 h-24 bg-rose-500 rounded-full border-4 border-slate-800 -z-10 flex items-center justify-center pt-3">
+                                <span class="text-2xl text-white font-black" id="current-temp-badge">3</span>
+                            </div>
+                        </div>
+                        <div class="h-8"></div> <!-- Spacer for bulb offset -->
+                    </div>
+
+                    <!-- Right: State Display & Activities -->
+                    <div class="md:col-span-8 space-y-6">
+                        <!-- Dynamic State Card -->
+                        <div id="energy-status-card" class="bg-yellow-50 border-4 border-yellow-400 rounded-3xl p-6 transition-all">
+                            <div class="flex items-center gap-4 mb-3">
+                                <span class="text-5xl" id="energy-emoji">🟢</span>
+                                <div>
+                                    <h3 class="text-xl font-extrabold text-slate-800" id="energy-title">مستوى الطاقة 3: الأخضر - هادئ ومستعد!</h3>
+                                    <p class="text-sm text-slate-600" id="energy-description">يشعر الجسم بالاستقرار، وينبض القلب بمعدل مريح، والعقل منفتح ومستعد للتعلم واللعب.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Regulation Activity Cards (Dynamically Loaded based on state) -->
+                        <div>
+                            <h4 class="text-lg font-black text-slate-800 mb-3 flex items-center gap-2">
+                                <span>🛠️</span> مهمة التنظيم الموصى بها (نختار واحدة ونقوم بها معاً):
+                            </h4>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="regulation-activities-container">
+                                <!-- Activities will be injected here via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Completed Activity Reward Button -->
+                        <div class="text-center md:text-right">
+                            <button onclick="completeRegulationActivity()" class="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-extrabold text-lg px-8 py-3.5 rounded-2xl border-2 border-slate-800 kids-shadow transition-transform hover:scale-105">
+                                🎉 قمت بالمهمة وأشعر بالتحسن والارتياح!
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==================== TAB 3: GLASSES ==================== -->
+        <section id="tab-glasses" class="tab-content hidden animate__animated animate__fadeIn">
+            <div class="bg-white rounded-3xl comic-border kids-shadow p-6 md:p-8">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="text-4xl">👓</span>
+                        <div>
+                            <h2 class="text-2xl font-black text-slate-800">لعبة "نظارات السحر"</h2>
+                            <p class="text-sm text-slate-500">كيف نستبدل الأفكار الصلبة بأفكار مرنة وإيجابية</p>
+                        </div>
+                    </div>
+                    <!-- Action Buttons -->
+                    <button onclick="generateNewSituation()" class="bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-2 px-4 rounded-xl border-2 border-slate-800 text-sm">
+                        🔄 موقف جديد
+                    </button>
+                </div>
+
+                <!-- Main Situation Card -->
+                <div class="bg-indigo-50 border-4 border-indigo-200 rounded-3xl p-6 text-center mb-8 relative">
+                    <div class="absolute -top-3 right-6 bg-indigo-500 text-white font-bold text-xs px-3 py-1 rounded-full border-2 border-slate-800">الموقف التحدي</div>
+                    <p class="text-xl md:text-2xl font-black text-indigo-900 mt-2" id="current-situation-text">"صديقي المفضل لم يرغب في اللعب معي في الاستراحة اليوم."</p>
+                </div>
+
+                <p class="text-center text-slate-600 font-bold mb-6">اضغطوا على النظارات المختلفة لرؤية الموقف من خلال "عدسات" أخرى:</p>
+
+                <!-- Interactive Glasses Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Glasses 1: Yellow - Optimism -->
+                    <button onclick="selectGlasses('optimism')" id="glass-btn-optimism" class="glass-card bg-amber-50 hover:bg-amber-100 border-4 border-amber-400 p-6 rounded-3xl text-right transition-all flex flex-col justify-between h-48 group">
+                        <div class="flex justify-between items-center w-full">
+                            <span class="text-3xl">👓✨</span>
+                            <span class="bg-amber-400 text-slate-900 font-black text-xs px-2.5 py-1 rounded-full border border-slate-800">عدسة التفاؤل</span>
+                        </div>
+                        <p class="text-slate-800 font-bold text-sm leading-relaxed mt-4" id="text-glass-optimism">"ربما يسعد باللعب غداً، أو يمكنني اليوم لقاء أصدقاء آخرين واللعب معهم!"</p>
+                        <span class="text-xs text-amber-600 font-black group-hover:underline mt-2">اضغطوا لارتدائها 👈</span>
+                    </button>
+
+                    <!-- Glasses 2: Blue - Understanding -->
+                    <button onclick="selectGlasses('understanding')" id="glass-btn-understanding" class="glass-card bg-sky-50 hover:bg-sky-100 border-4 border-sky-400 p-6 rounded-3xl text-right transition-all flex flex-col justify-between h-48 group">
+                        <div class="flex justify-between items-center w-full">
+                            <span class="text-3xl">👓💙</span>
+                            <span class="bg-sky-400 text-slate-900 font-black text-xs px-2.5 py-1 rounded-full border border-slate-800">عدسة التفاهم</span>
+                        </div>
+                        <p class="text-slate-800 font-bold text-sm leading-relaxed mt-4" id="text-glass-understanding">"ربما يكون متعباً اليوم، أو أراد فقط بعض الوقت بمفرده ليرتاح ويستكين."</p>
+                        <span class="text-xs text-sky-600 font-black group-hover:underline mt-2">اضغطوا لارتدائها 👈</span>
+                    </button>
+
+                    <!-- Glasses 3: Purple - Creativity -->
+                    <button onclick="selectGlasses('creativity')" id="glass-btn-creativity" class="glass-card bg-purple-50 hover:bg-purple-100 border-4 border-purple-400 p-6 rounded-3xl text-right transition-all flex flex-col justify-between h-48 group">
+                        <div class="flex justify-between items-center w-full">
+                            <span class="text-3xl">👓🎨</span>
+                            <span class="bg-purple-400 text-slate-900 font-black text-xs px-2.5 py-1 rounded-full border border-slate-800">عدسة الإبداع</span>
+                        </div>
+                        <p class="text-slate-800 font-bold text-sm leading-relaxed mt-4" id="text-glass-creativity">"هذه فرصة رائعة لابتكار لعبة جديدة تماماً بمفردي، أو الانضمام إلى لعبة جماعية موجودة!"</p>
+                        <span class="text-xs text-purple-600 font-black group-hover:underline mt-2">اضغطوا لارتدائها 👈</span>
+                    </button>
+                </div>
+
+                <!-- Custom Reflection Area -->
+                <div class="mt-8 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-300 p-6">
+                    <h3 class="text-lg font-black text-slate-800 mb-2">✍️ نظارات السحر الخاصة بكم:</h3>
+                    <p class="text-sm text-slate-600 mb-4">حاولوا ابتكار طريقة تفكير مرنة وإبداعية أخرى لنفس الموقف معاً، واكتبوها هنا:</p>
+                    
+                    <div class="flex gap-2">
+                        <input type="text" id="custom-reflection-input" placeholder="مثال: 'ربما أراد أن يلعب لعبة لا أحبها...'" class="flex-1 px-4 py-3 rounded-xl border-2 border-slate-400 focus:border-indigo-500 outline-none font-medium text-slate-800 text-sm">
+                        <button onclick="addCustomReflection()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl border-2 border-slate-800 text-sm transition-transform active:scale-95">
+                            أضف إلى اليوميات
+                        </button>
+                    </div>
+
+                    <div id="reflections-list" class="mt-4 space-y-2">
+                        <!-- Dynamic user reflections -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==================== TAB 4: OBSTACLES ==================== -->
+        <section id="tab-obstacles" class="tab-content hidden animate__animated animate__fadeIn">
+            <div class="bg-white rounded-3xl comic-border kids-shadow p-6 md:p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="text-4xl">🚧</span>
+                        <div>
+                            <h2 class="text-2xl font-black text-slate-800">مسار المرونة والعقبات</h2>
+                            <p class="text-sm text-slate-500">نخطط خطة، نواجه تغييراً - ونعيد حساب المسار!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game Steps Navigation -->
+                <div class="flex items-center justify-center gap-2 mb-8 bg-slate-50 p-2 rounded-2xl max-w-md mx-auto border border-slate-200">
+                    <span id="step-dot-1" class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm bg-amber-500 text-white border-2 border-slate-800">1</span>
+                    <span class="text-slate-300">══</span>
+                    <span id="step-dot-2" class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm bg-white text-slate-400 border border-slate-300">2</span>
+                    <span class="text-slate-300">══</span>
+                    <span id="step-dot-3" class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm bg-white text-slate-400 border border-slate-300">3</span>
+                </div>
+
+                <!-- Step 1 Container: Create Plan -->
+                <div id="obstacle-step-1" class="space-y-6">
+                    <div class="text-center">
+                        <h3 class="text-xl font-extrabold text-slate-800 mb-2">الخطوة 1: ما هي خطتنا الأصلية؟</h3>
+                        <p class="text-sm text-slate-500">اختاروا واحدة من الأنشطة الممتعة التالية التي تودون التخطيط لها:</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Plan Option 1 -->
+                        <button onclick="selectPlan('trip')" class="plan-option-card bg-blue-50 hover:bg-blue-100 border-4 border-slate-800 p-6 rounded-3xl text-center transition-all flex flex-col items-center gap-3">
+                            <span class="text-5xl">🏖️</span>
+                            <span class="font-black text-slate-800 text-lg">رحلة ممتعة إلى البحر</span>
+                            <span class="text-xs text-slate-500">مع بناء قلاع رملية، مثلجات ومياه باردة منعشة.</span>
+                        </button>
+                        <!-- Plan Option 2 -->
+                        <button onclick="selectPlan('birthday')" class="plan-option-card bg-purple-50 hover:bg-purple-100 border-4 border-slate-800 p-6 rounded-3xl text-center transition-all flex flex-col items-center gap-3">
+                            <span class="text-5xl">🎈</span>
+                            <span class="font-black text-slate-800 text-lg">عيد ميلاد في حديقة الألعاب</span>
+                            <span class="text-xs text-slate-500">مع الأصدقاء، البيتزا وألعاب الركض الممتعة.</span>
+                        </button>
+                        <!-- Plan Option 3 -->
+                        <button onclick="selectPlan('game')" class="plan-option-card bg-emerald-50 hover:bg-emerald-100 border-4 border-slate-800 p-6 rounded-3xl text-center transition-all flex flex-col items-center gap-3">
+                            <span class="text-5xl">🍕</span>
+                            <span class="font-black text-slate-800 text-lg">بيتزا وألعاب كمبيوتر</span>
+                            <span class="text-xs text-slate-500">في منزل الصديق المفضل، مع مستويات جديدة ومرح.</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2 Container: The Obstacle Hits! (Hidden initially) -->
+                <div id="obstacle-step-2" class="hidden space-y-6 animate__animated animate__shakeX">
+                    <div class="bg-red-50 border-4 border-red-500 rounded-3xl p-6 text-center relative">
+                        <div class="absolute -top-3 right-6 bg-red-500 text-white font-black text-xs px-3 py-1 rounded-full border-2 border-slate-800">أوه لا! شيء ما تغير! ⚠️</div>
+                        <h3 class="text-2xl font-black text-red-900 mt-2 mb-2" id="selected-plan-title">خطة: رحلة إلى البحر</h3>
+                        <p class="text-lg text-slate-700" id="obstacle-challenge-text">فجأة بدأت الأمطار تهطل بغزارة ولا يمكننا الذهاب إلى الشاطئ!</p>
+                    </div>
+
+                    <p class="text-center text-slate-600 font-bold">كيف سنشغل عضلة المرونة لدينا؟ اختاروا حلاً بديلاً ورائعاً:</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="obstacle-options-container">
+                        <!-- Options injected dynamically by JS -->
+                    </div>
+                </div>
+
+                <!-- Step 3 Container: Success & Learning (Hidden initially) -->
+                <div id="obstacle-step-3" class="hidden text-center space-y-6 animate__animated animate__bounceIn">
+                    <div class="inline-block bg-emerald-100 border-4 border-emerald-500 p-6 rounded-full text-5xl mb-2">🎉</div>
+                    <h3 class="text-3xl font-black text-slate-800">لقد نجحتم في التحلي بالمرونة! أحسنتم!</h3>
+                    <p class="text-lg text-slate-600 max-w-xl mx-auto" id="obstacle-success-desc">
+                        لقد أثبتم أنه لا توجد عقبة يمكنها إيقافكم. عندما نمتلك عضلة مرونة قوية، نجد دائماً طريقة بديلة وممتعة للاستمتاع!
+                    </p>
+
+                    <div class="bg-amber-50 rounded-2xl p-4 border border-amber-200 inline-block text-right">
+                        <h4 class="font-bold text-amber-800 mb-1">⭐ ماذا تعلمنا اليوم؟</h4>
+                        <ul class="list-disc list-inside text-sm text-amber-900 space-y-1">
+                            <li>أحياناً تتغير الأمور وتخرج عن سيطرتنا.</li>
+                            <li>يُسمح لنا بأن نشعر بالخيبة والأسف للحظة، هذا طبيعي تماماً!</li>
+                            <li>في النهاية، يمكننا دائماً إيجاد حل "مرن" لا يقل روعة وفائدة.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <button onclick="resetObstacleGame()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold px-8 py-3 rounded-2xl border-2 border-slate-800 transition-colors">
+                            العبوا مجدداً 🔄
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer of the Webpage -->
+    <footer class="max-w-5xl mx-auto px-4 mt-12 text-center text-slate-500 text-sm border-t border-slate-200 pt-6">
+        <p class="font-bold">تم تطوير هذا النظام بكل حب لدعم العمل العاطفي، العلاجي والتربوي مع الأطفال ❤️</p>
+        <p class="mt-1">جميع الحقوق محفوظة لتطوير ألعاب الحصانة والمرونة - 2026</p>
+    </footer>
+
+    <!-- Custom Dialog / Notification System -->
+    <div id="custom-modal" class="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-3xl comic-border p-6 max-w-sm w-full text-center kids-shadow animate__animated animate__zoomIn">
+            <span class="text-5xl block mb-3" id="modal-emoji">🏆</span>
+            <h3 class="text-xl font-black text-slate-800 mb-2" id="modal-title">عمل رائع!</h3>
+            <p class="text-slate-600 text-sm mb-6" id="modal-body">لقد أكملت المهمة بنجاح!</p>
+            <button onclick="closeModal()" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-2 px-4 rounded-xl border-2 border-slate-800 transition-colors">
+                إغلاق 🟢
+            </button>
+        </div>
+    </div>
+
+    <!-- SOUND ELEMENTS (Simulated via Audio Web API) -->
+    <script>
+        // Web Audio API for producing cute retro-style sounds dynamically
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'success') {
+                    // Upward arpeggio
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(300, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(600, audioCtx.currentTime + 0.3);
+                    gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.35);
+                } else if (type === 'click') {
+                    // Soft pop sound
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.1);
+                    gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.1);
+                } else if (type === 'shake') {
+                    // Low buzz
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(120, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(80, audioCtx.currentTime + 0.15);
+                    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.25);
+                }
+            } catch (e) {
+                console.log("Audio contexts pending user interaction gesture.");
+            }
+        }
+    </script>
+
+    <!-- JavaScript Game Logic Code -->
+    <script>
+        // Tab switching controller
+        function switchTab(tabId) {
+            playSound('click');
+            // Hide all tabs
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(tab => tab.classList.add('hidden'));
+            
+            // Show selected tab
+            document.getElementById(tabId).classList.remove('hidden');
+
+            // Handle navigation styling
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-slate-800', 'text-white');
+                btn.classList.add('bg-white', 'text-slate-800');
+            });
+
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white', 'text-slate-800');
+                activeBtn.classList.add('bg-slate-800', 'text-white');
+            }
+        }
+
+        // ==================== SYSTEM MODAL ====================
+        function showModal(title, body, emoji = '🏆') {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').textContent = body;
+            document.getElementById('modal-emoji').textContent = emoji;
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            playSound('click');
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+
+
+        // ==================== GAME 1: THERMOMETER LOGIC ====================
+        const regulationDatabase = {
+            1: {
+                emoji: "🔵",
+                title: "مستوى الطاقة 1: الأزرق الداكن - مفرغ ومتعب جداً",
+                desc: "يشعر الجسد كأنه بالون فرغ منه كل الهواء. ضربات القلب بطيئة والعيون ثقيلة.",
+                colorClass: "bg-blue-50 border-blue-400",
+                activities: [
+                    { name: "💤 تمدد القطة اللطيف", detail: "ارفعوا يديكم عالياً نحو السماء، تمددوا كقطة ناعسة ولطيفة، وحرروا الجسد مع تنهيدة عميقة." },
+                    { name: "🥛 كوب ماء بارد", detail: "اشربوا كوب ماء صغير ببطء شديد، واشعروا بكيفية جلب الماء للانتعاش والقوة المتجددة للجسد." }
+                ]
+            },
+            2: {
+                emoji: "🩵",
+                title: "مستوى الطاقة 2: الأزرق الفاتح - هادئ ومتعب قليلاً",
+                desc: "الجسد هادئ، ربما يفتقر قليلاً إلى القوة أو التركيز. الطاقة منخفضة ولكنها مستقرة.",
+                colorClass: "bg-sky-50 border-sky-400",
+                activities: [
+                    { name: "🦋 تنفس الفراشة", detail: "ضعوا يديكم متقاطعتين على الصدر، ربتوا بلطف وبوتيرة بطيئة على كتفيكم مثل أجنحة فراشة ناعمة، وخذوا 3 أنفاس عميقة." },
+                    { name: "🛋️ شحن البطارية العاطفية", detail: "أغمضوا عيونكم لمدة 10 ثوانٍ وتخيلوا المكان الأكثر حباً لكم في العالم. من يتواجد معكم هناك؟" }
+                ]
+            },
+            3: {
+                emoji: "🟢",
+                title: "مستوى الطاقة 3: الأخضر - هادئ، مركز ومستعد!",
+                desc: "هذه منطقة الانتباه والتفكير والتعلم. دقات القلب طبيعية والجسد ثابت ومستعد لأي تحدٍ.",
+                colorClass: "bg-emerald-50 border-emerald-400",
+                activities: [
+                    { name: "🧘 تمرين المرآة والتركيز", detail: "اجلسوا بشكل مستقيم. يقوم البالغ بحركة بطيئة وعلى الطفل تقليدها بدقة مثل المرآة، لمدة نصف دقيقة متواصلة." },
+                    { name: "🖐️ تحديد 5 أشياء", detail: "انظروا حولكم وقولوا بصوت مرتفع: 5 أشياء ترونها، 4 أشياء يمكن لمسها، و3 أشياء تسمعونها." }
+                ]
+            },
+            4: {
+                emoji: "🟠",
+                title: "مستوى الطاقة 4: البرتقالي - متحمس أو غير مستقر",
+                desc: "ينبض القلب بشكل أسرع قليلاً، ومن الصعب الجلوس في مكان واحد، وربما هناك رغبة في التحرك أو التحدث بقوة وسرعة.",
+                colorClass: "bg-orange-50 border-orange-400",
+                activities: [
+                    { name: "🌬️ نفخ شمعة خيالية", detail: "خذوا نفساً عميقاً من الأنف، وأمسكوا إصبعكم أمام فمكم، وانفخوا بلطف حتى ترتعش الشمعة الخيالية ولكن دون أن تنطفئ." },
+                    { name: "🧱 تمرين دفع الجدار", detail: "قفوا أمام الجدار، ضعوا يديكم عليه وادفعوه بقوة لأسفل وبقوة تامة لمدة 10 ثوانٍ لتفريغ طاقة العضلات الزائدة." }
+                ]
+            },
+            5: {
+                emoji: "🔴",
+                title: "مستوى الطاقة 5: الأحمر - ثائر، غاضب أو متوتر جداً",
+                desc: "ينبض القلب بسرعة كبيرة، والجسد مشدود مثل الزنبرك، ويصعب الاستماع أو التفكير بوضوح. حان الوقت لتهدئة النار!",
+                colorClass: "bg-red-50 border-red-400",
+                activities: [
+                    { name: "🦁 زئير الأسد الصامت", detail: "افتحوا فمكم بأكبر قدر ممكن مثل أسد قوي، وأخرجوا لسانكم، ولكن اطلقوا زئيراً بهمس تام وصمت مطلق!" },
+                    { name: "❄️ تجميد الجليد والاسترخاء", detail: "شدوا قبضاتكم، أكتافكم ووجهكم بقوة كقطعة جليد متجمدة لمدة 5 ثوانٍ، ثم 'ذوبوا' دفعة واحدة لتصبحوا مسترخين تماماً." }
+                ]
+            }
+        };
+
+        let currentSelectedLevel = 3;
+
+        function selectEnergyLevel(level) {
+            currentSelectedLevel = level;
+            playSound('click');
+
+            // Reset buttons styling
+            for (let i = 1; i <= 5; i++) {
+                const btn = document.getElementById(`therm-btn-${i}`);
+                btn.classList.remove('border-slate-800', 'scale-110', 'ring-4', 'ring-slate-300');
+                btn.classList.add('border-transparent');
+            }
+
+            // Highlight selected button
+            const activeBtn = document.getElementById(`therm-btn-${level}`);
+            activeBtn.classList.remove('border-transparent');
+            activeBtn.classList.add('border-slate-800', 'scale-110', 'ring-4', 'ring-slate-300');
+
+            // Update bottom bulb badge
+            document.getElementById('current-temp-badge').textContent = level;
+
+            // Load new level information
+            const data = regulationDatabase[level];
+            const card = document.getElementById('energy-status-card');
+            
+            // Remove previous classes and add current
+            card.className = `${data.colorClass} border-4 rounded-3xl p-6 transition-all`;
+            document.getElementById('energy-emoji').textContent = data.emoji;
+            document.getElementById('energy-title').textContent = data.title;
+            document.getElementById('energy-description').textContent = data.desc;
+
+            // Render activities
+            const container = document.getElementById('regulation-activities-container');
+            container.innerHTML = '';
+
+            data.activities.forEach((act, idx) => {
+                const div = document.createElement('div');
+                div.className = "bg-white p-4 rounded-2xl border-2 border-slate-700 hover:shadow-md transition-shadow";
+                div.innerHTML = `
+                    <h5 class="font-extrabold text-slate-800 text-base mb-1">${act.name}</h5>
+                    <p class="text-xs text-slate-600 leading-relaxed">${act.detail}</p>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function completeRegulationActivity() {
+            playSound('success');
+            showModal(
+                "يا له من تمرين رائع!",
+                "لقد قمتم بعمل رائع في تنظيم طاقتكم والاستماع لأجسادكم. استمروا هكذا دائماً!",
+                "🏅"
+            );
+        }
+
+        // Initialize level 3 on start
+        selectEnergyLevel(3);
+
+
+        // ==================== GAME 2: GLASSES LOGIC ====================
+        const situations = [
+            {
+                text: "صديقي المفضل لم يرغب في اللعب معي في الاستراحة اليوم.",
+                optimism: "ربما يسعد باللعب غداً، أو يمكنني اليوم لقاء أصدقاء آخرين واللعب معهم بقرب!",
+                understanding: "ربما يكون متعباً اليوم، أو أراد فقط بعض الوقت بمفرده ليرتاح ويستكين ويجدد نشاطه.",
+                creativity: "هذه فرصة رائعة لابتكار لعبة جديدة تماماً بمفردي، أو الانضمام إلى لعبة جماعية أخرى!"
+            },
+            {
+                text: "خططت لرسم لوحة مثالية، لكن الألوان اختلطت وتلطخ كل شيء.",
+                optimism: "الرسومات الملطخة تصبح أحياناً الرسومات الأكثر تميزاً وإثارة للاهتمام على الإطلاق!",
+                understanding: "يُسمح بارتكاب الأخطاء، لا أحد يرسم بشكل مثالي دائماً وهذا جزء من التدريب والتعلم.",
+                creativity: "يمكنني تحويل هذه اللطخة إلى شيء رائع - ربما وحش ألوان مضحك أو مركبة فضائية سرية!"
+            },
+            {
+                text: "أخبرتني أمي أننا لن نأكل البيتزا اليوم كما وعدت، بل سنأكل حساءً وخضاراً غنية.",
+                optimism: "لا بأس، يبدو أننا سنأكل البيتزا في يوم آخر في نهاية الأسبوع عندما يكون لدينا وقت كافٍ للاستمتاع بها!",
+                understanding: "أمي تهتم بصحتي وقوتي، وربما ليس لديها وقت كافٍ اليوم لطلب أو تحضير البيتزا المنزلية.",
+                creativity: "مرحى! هيا نلعب لعبة يكون فيها الحساء 'جرعة سحرية' تمنح قوى خارقة، ولنصف ما هي القوة التي حصلنا عليها!"
+            }
+        ];
+
+        let currentSituationIndex = 0;
+
+        function generateNewSituation() {
+            playSound('click');
+            currentSituationIndex = (currentSituationIndex + 1) % situations.length;
+            const sit = situations[currentSituationIndex];
+
+            document.getElementById('current-situation-text').textContent = `"${sit.text}"`;
+            
+            // Update glass texts
+            document.getElementById('text-glass-optimism').textContent = `"${sit.optimism}"`;
+            document.getElementById('text-glass-understanding').textContent = `"${sit.understanding}"`;
+            document.getElementById('text-glass-creativity').textContent = `"${sit.creativity}"`;
+
+            // Reset dynamic list
+            document.getElementById('reflections-list').innerHTML = '';
+            document.getElementById('custom-reflection-input').value = '';
+
+            // Reset selected styling
+            resetGlassesStyling();
+        }
+
+        function resetGlassesStyling() {
+            const keys = ['optimism', 'understanding', 'creativity'];
+            keys.forEach(k => {
+                const card = document.getElementById(`glass-btn-${k}`);
+                card.classList.remove('ring-4', 'ring-indigo-500', 'scale-95');
+            });
+        }
+
+        function selectGlasses(type) {
+            playSound('success');
+            resetGlassesStyling();
+            const card = document.getElementById(`glass-btn-${type}`);
+            card.classList.add('ring-4', 'ring-indigo-500', 'scale-95');
+        }
+
+        function addCustomReflection() {
+            const input = document.getElementById('custom-reflection-input');
+            const val = input.value.trim();
+            if (!val) return;
+
+            playSound('success');
+            const list = document.getElementById('reflections-list');
+            const div = document.createElement('div');
+            div.className = "bg-indigo-100 border-2 border-indigo-300 p-3 rounded-xl flex justify-between items-center animate__animated animate__fadeInLeft";
+            div.innerHTML = `
+                <span class="font-bold text-indigo-900 text-sm">👓 فكرتي المرنة: "${val}"</span>
+                <button onclick="this.parentElement.remove(); playSound('click');" class="text-indigo-500 hover:text-red-500 font-bold text-xs">🗑️ حذف</button>
+            `;
+            list.appendChild(div);
+            input.value = '';
+        }
+
+
+        // ==================== GAME 3: OBSTACLES LOGIC ====================
+        const obstacleScenarios = {
+            trip: {
+                title: "رحلة ممتعة إلى البحر 🏖️",
+                obstacle: "فجأة بدأت الأمطار تهطل بغزارة ولا يمكننا الذهاب إلى الشاطئ!",
+                options: [
+                    { text: "سنبني خيمة من الأغطية الدافئة في الصالون، ونشعل أضواء لامعة ونتخيل أننا في شاطئ ساحر بالداخل.", icon: "🎪" },
+                    { text: "سنملأ حوض الاستحمام بالماء الدافئ مع الكثير من الرغوة وألعاب الماء ونشرب كاكاو ساخناً.", icon: "🛁" }
+                ]
+            },
+            birthday: {
+                title: "عيد ميلاد في حديقة الألعاب 🎈",
+                obstacle: "الصديق الذي نريده بشدة أن يأتي أخبرنا بأنه مريض ولن يتمكن من الحضور اليوم.",
+                options: [
+                    { text: "سنلعب مع كل من حضر، ونجري معه مكالمة فيديو مضحكة بالهاتف لنريه كعكتنا الرائعة ونغني معاً.", icon: "📱" },
+                    { text: "سندعوه لنشاط صغير ومميز في منزلنا عندما يشفى تماماً ونحتفل معه مجدداً بنكهة خاصة!", icon: "🎁" }
+                ]
+            },
+            game: {
+                title: "بيتزا وألعاب كمبيوتر 🍕",
+                obstacle: "انقطع الإنترنت في منزل الصديق ولا يمكننا لعب اللعبة الجماعية التي خططنا لها.",
+                options: [
+                    { text: "سنصنع معاً بيتزا حقيقية مذهلة في المطبخ بإضافات مضحكة وجنونية نختارها بأنفسنا.", icon: "🧑‍🍳" },
+                    { text: "سنخرج لعبة لوحية كلاسيكية ونقيم بطولة للأبطال الخارقين مع جوائز حقيقية وبسيطة من المنزل.", icon: "🎲" }
+                ]
+            }
+        };
+
+        let currentObstacleSelection = '';
+
+        function selectPlan(planKey) {
+            playSound('success');
+            currentObstacleSelection = planKey;
+            const data = obstacleScenarios[planKey];
+
+            // Update step UI dots
+            document.getElementById('step-dot-1').className = "w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm bg-slate-300 text-slate-600 border border-slate-400";
+            document.getElementById('step-dot-2').className = "w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm bg-amber-500 text-white border-2 border-slate-800 animate-pulse";
+
+            // Update content elements
+            document.getElementById('selected-plan-title').innerHTML = `خطتنا الأصلية: ${data.title}`;
+            document.getElementById('obstacle-challenge-text').textContent = data.obstacle;
+
+            // Generate option buttons
+            const container = document.getElementById('obstacle-options-container');
+            container.innerHTML = '';
+
+            data.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.onclick = () => selectObstacleSolution(opt.text);
+                btn.className = "bg-white hover:bg-amber-50 border-4 border-slate-800 p-6 rounded-3xl text-right transition-all flex flex-col justify-between h-40 group hover:scale-[1.02]";
+                btn.innerHTML = `
+                    <div class="flex justify-between items-center w-full">
+                        <span class="text-3xl">${opt.icon}</span>
+                        <span class="bg-amber-300 text-slate-900 font-black text-xs px-2.5 py-1 rounded-full border border-slate-800">خيار ب - مرن!</span>
+                    </div>
+                    <p class="text-slate-800 font-bold text-sm leading-relaxed mt-4">${opt.text}</p>
+                `;
+                container.appendChild(btn);
+            });
+
+            // Switch steps visibility
+            document.getElementById('obstacle-step-1').classList.add('hidden');
+            document.getElementById('obstacle-step-2').classList.remove('hidden');
+        }
+
+        function selectObstacleSolution(solutionText) {
+            playSound('success');
+
+            // Update step dots
+            document.getElementById('step-dot-2').className = "w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm bg-slate-300 text-slate-600 border border-slate-400";
+            document.getElementById('step-dot-3').className = "w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm bg-emerald-500 text-white border-2 border-slate-800";
+
+            // Set final message
+            const successDesc = document.getElementById('obstacle-success-desc');
+            successDesc.innerHTML = `
+                اخترتم حلاً بديلاً ومرناً ورائعاً: <strong class="text-emerald-700">"${solutionText}"</strong>.<br>
+                لقد أثبتم أنه لا توجد عقبة يمكنها إيقاف حماسكم ومرحكم. عندما نمتلك عضلة مرونة قوية في عقولنا، نجد دائماً طريقة بديلة للاستمتاع بالحياة!
+            `;
+
+            // Switch steps visibility
+            document.getElementById('obstacle-step-2').classList.add('hidden');
+            document.getElementById('obstacle-step-3').classList.remove('hidden');
+        }
+
+        function resetObstacleGame() {
+            playSound('click');
+            // Reset step dots
+            document.getElementById('step-dot-1').className = "w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm bg-amber-500 text-white border-2 border-slate-800";
+            document.getElementById('step-dot-2').className = "w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm bg-white text-slate-400 border border-slate-300";
+            document.getElementById('step-dot-3').className = "w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm bg-white text-slate-400 border border-slate-300";
+
+            // Switch steps visibility
+            document.getElementById('obstacle-step-3').classList.add('hidden');
+            document.getElementById('obstacle-step-1').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
